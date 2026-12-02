@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提交数据仪表盘 · C6A 提交数据仪表盘</title><style>
+:root{--bg:#0f1420;--panel:#171e2c;--panel2:#1e2738;--line:#2a3548;--txt:#e8edf6;--dim:#93a1b8;--acc:#4da3ff;--ok:#3fbf8f;--warn:#f0b23c;--risk:#ff6b6b;--grad:linear-gradient(135deg,#4da3ff,#8f6bff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:22px;margin:0 0 6px;letter-spacing:.5px}
+.sub{color:var(--dim);font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .lab{color:var(--dim);font-size:12px}.kpi .val{font-size:26px;font-weight:650;margin-top:4px}
+.kpi .val small{font-size:13px;color:var(--dim);font-weight:400}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:13.5px;margin:0 0 12px;color:#cfe0f5;letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12.5px}
+.bar .nm{width:74px;color:var(--dim);flex:none}
+.bar .tk{flex:1;height:9px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;background:var(--grad);border-radius:6px}
+.bar .vl{width:62px;text-align:right;color:var(--dim);flex:none}
+table{width:100%;border-collapse:collapse;font-size:12.8px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:12px;cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:var(--acc)}
+tr:hover td{background:#1b2333}
+.tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11.5px;border:1px solid}
+.t-ok{color:var(--ok);border-color:#2e6f57;background:#12301f}
+.t-warn{color:var(--warn);border-color:#6b5426;background:#2b2313}
+.t-risk{color:var(--risk);border-color:#6e3030;background:#2e1616}
+.t-mut{color:var(--dim);border-color:var(--line);background:#1b2333}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+input,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+.ins{border-left:3px solid var(--acc);padding:9px 12px;margin:9px 0;background:#161d2b;border-radius:0 8px 8px 0}
+.ins.warn{border-color:var(--warn)}.ins.risk{border-color:var(--risk)}
+.ins .t{font-weight:600;font-size:13px}.ins .e{color:var(--dim);font-size:12.3px;margin-top:3px}
+.ins .a{color:#9fc2e8;font-size:12.3px;margin-top:3px}
+code{background:#101725;padding:1px 5px;border-radius:5px;font-size:12px;color:#a9c7ec}
+.foot{color:var(--dim);font-size:11.8px;margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.pill{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:2px 9px;margin-right:6px}
+</style></head>
+<body><div class="wrap">
+<h1>提交数据仪表盘</h1>
+<div class="sub">把课程平台的挑战清单与我的提交记录 join 成一张可解释的交付看板：覆盖率、状态分布、挑战族缺口与评审瓶颈。</div>
+<div style="margin-top:8px"><span class="pill">数据源 课程平台 list-challenges + list-my-submissions</span><span class="pill">生成时间 2026-12-02 12:17:48</span><span class="pill">口径 当前在架挑战，剔除测试挑战</span></div>
+<div class="kpis"><div class="kpi"><div class="lab">在架挑战</div><div class="val">20<small> 分母（剔除测试挑战）</small></div></div><div class="kpi"><div class="lab">已提交</div><div class="val">9<small> 覆盖率 45%</small></div></div><div class="kpi"><div class="lab">未提交</div><div class="val">11<small> 缺口清单见下方表格</small></div></div><div class="kpi"><div class="lab">待教师终审</div><div class="val">9<small> 已评分 0 条时即瓶颈</small></div></div><div class="kpi"><div class="lab">活跃提交日</div><div class="val">2<small> 按提交时间取日</small></div></div></div>
+<div class="grid">
+  <div>
+    <div class="card"><h2>提交状态分布</h2><div style="display:flex;align-items:center;gap:16px"><svg width="140" height="140" viewBox="0 0 140 140"><circle r="52" cx="70" cy="70" fill="none" stroke="#4da3ff" stroke-width="16" stroke-dasharray="326.7256359733385 0" stroke-dashoffset="0" transform="rotate(-90 70 70)" /><text x="70" y="66" text-anchor="middle" fill="#e8edf6" font-size="20">9</text><text x="70" y="84" text-anchor="middle" fill="#93a1b8" font-size="10">条提交</text></svg><div style="flex:1"><div class="bar"><span class="nm" style="width:52px"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#4da3ff;margin-right:6px"></i>checked</span><span class="vl" style="width:38px">9</span></div></div></div></div>
+    <div class="card"><h2>挑战族覆盖（已交 / 总数）</h2><div class="bar"><span class="nm">C1</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C10</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C10H</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C2</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C2A</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C2G</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C3</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C3C</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C4</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C4A</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C4B</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C4C</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C4D</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C5</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C5A</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C6</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">1/1</span></div><div class="bar"><span class="nm">C6A</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C7</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C8</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div><div class="bar"><span class="nm">C9</span><span class="tk"><span class="fl" style="width:0%"></span></span><span class="vl">0/1</span></div></div>
+    <div class="card"><h2>提交时间分布（按月）</h2><div class="bar"><span class="nm">2026-09</span><span class="tk"><span class="fl" style="width:80%"></span></span><span class="vl">4 条</span></div><div class="bar"><span class="nm">2026-11</span><span class="tk"><span class="fl" style="width:100%"></span></span><span class="vl">5 条</span></div></div>
+  </div>
+  <div>
+    <div class="card"><h2>洞察与行动（规则生成，每条带证据）</h2><div class="ins risk"><div class="t">挑战覆盖 45%（9/20）</div><div class="e">证据：未提交 11 项：C2G、C3、C3C、C4B、C4D、C5A 等</div><div class="a">→ 先补 deadline 最近且可独立完成的族，再处理依赖他人/平台协作的族。</div></div><div class="ins risk"><div class="t">有 11 个挑战族零覆盖</div><div class="e">证据：C10H（1 项）、C2G（1 项）、C3（1 项）、C3C（1 项）、C4B（1 项）、C4D（1 项）、C5A（1 项）、C6A（1 项）、C7（1 项）、C8（1 项）、C9（1 项）</div><div class="a">→ 把这些族拆成“能独立做”和“必须协作/必须真机环境”两类，前者排进当天队列。</div></div><div class="ins warn"><div class="t">全部提交都停在「待教师终审」</div><div class="e">证据：9/9 条提交 task_state=pending_teacher_review，已评分 0 条</div><div class="a">→ 瓶颈在评审侧而非提交侧；继续提交不会增加已评分数量，需评估是否需要催审或按 rubric 自评先行。</div></div><div class="ins warn"><div class="t">提交高度集中在少数月份，呈“冲刺式批量交付”</div><div class="e">证据：2026-09: 4 条；2026-11: 5 条，活跃提交日仅 2 天</div><div class="a">→ 批量化提高吞吐但压低单件打磨时间；对扣分维度（AI 使用质量、复盘深度）应单独复核而非抽样。</div></div><div class="ins info"><div class="t">口径声明</div><div class="e">证据：分母=当前在架挑战 20 项（已剔除测试挑战 T0）；分子=我的提交记录去重后 9 项；数据源=平台 list-challenges + list-my-submissions，导出时间 2026-12-02</div><div class="a">→ 不含他人提交：本仪表盘展示的是“我的提交看板”，接口层已抽象为任意 submissions.json，换数据源即可用于班级维度。</div></div></div>
+  </div>
+</div>
+<div class="card">
+  <h2>明细表（可筛选 / 排序）</h2>
+  <div class="filters">
+    <input id="q" placeholder="搜索挑战标题…" style="min-width:190px">
+    <select id="fam"><option value="">全部挑战族</option><option>C1</option><option>C10</option><option>C10H</option><option>C2</option><option>C2A</option><option>C2G</option><option>C3</option><option>C3C</option><option>C4</option><option>C4A</option><option>C4B</option><option>C4C</option><option>C4D</option><option>C5</option><option>C5A</option><option>C6</option><option>C6A</option><option>C7</option><option>C8</option><option>C9</option></select>
+    <select id="st"><option value="">全部状态</option><option value="checked">checked</option><option value="pending">pending</option><option value="not_submitted">未提交</option></select>
+    <span class="sub" id="cnt" style="align-self:center"></span>
+  </div>
+  <table id="tb"><thead><tr>
+    <th data-k="0">族</th><th data-k="1">挑战</th><th data-k="2">状态</th><th data-k="3">任务态</th><th data-k="4">提交时间</th><th data-k="5">仓库</th>
+  </tr></thead><tbody><tr data-fam="C1" data-st="checked">
+<td><b>C1</b></td>
+<td>课程资料获取与翻译</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-09-29 05:25</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/vibe-coding-course-zh" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/vibe-coding-course-zh</a></td>
+</tr><tr data-fam="C2" data-st="checked">
+<td><b>C2</b></td>
+<td>AI for Math 论文</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-09-29 07:06</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/C2-AI-for-Math" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/C2-AI-for-Math</a></td>
+</tr><tr data-fam="C2A" data-st="checked">
+<td><b>C2A</b></td>
+<td>/ C9：衡量 AGI 的认知能力</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-11-27 05:03</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/C2A-ABI-Benchmark" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/C2A-ABI-Benchmark</a></td>
+</tr><tr data-fam="C2G" data-st="not_submitted">
+<td><b>C2G</b></td>
+<td>参数高尔夫 —— 极限约束下的语言模型训练</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C3" data-st="not_submitted">
+<td><b>C3</b></td>
+<td>群内高质量参与</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C3C" data-st="not_submitted">
+<td><b>C3C</b></td>
+<td>双人协作与技能迁移</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C4" data-st="checked">
+<td><b>C4</b></td>
+<td>技能分享与传播</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-09-29 12:17</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/C4-doc-consistency-auditor" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/C4-doc-consistency-auditor</a></td>
+</tr><tr data-fam="C4A" data-st="checked">
+<td><b>C4A</b></td>
+<td>技能提交自动评审</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-11-27 05:01</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/C4A-skill-evaluator" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/C4A-skill-evaluator</a></td>
+</tr><tr data-fam="C4B" data-st="not_submitted">
+<td><b>C4B</b></td>
+<td>公众号文章生成技能</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C4C" data-st="checked">
+<td><b>C4C</b></td>
+<td>作业自动求解与排版</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-11-27 04:54</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/C4C-homework-solver" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/C4C-homework-solver</a></td>
+</tr><tr data-fam="C4D" data-st="not_submitted">
+<td><b>C4D</b></td>
+<td>本地大模型 Agent 技能</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C5" data-st="checked">
+<td><b>C5</b></td>
+<td>GitHub Repository</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-09-29 13:38</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/doc-consistency-auditor" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/doc-consistency-auditor</a></td>
+</tr><tr data-fam="C5A" data-st="not_submitted">
+<td><b>C5A</b></td>
+<td>GitHub 入门与仓库理解</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C6" data-st="checked">
+<td><b>C6</b></td>
+<td>Web Application</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-11-27 04:59</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/C6-ai-mood-journal" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/C6-ai-mood-journal</a></td>
+</tr><tr data-fam="C6A" data-st="not_submitted">
+<td><b>C6A</b></td>
+<td>提交数据仪表盘</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C7" data-st="not_submitted">
+<td><b>C7</b></td>
+<td>内容传播</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C8" data-st="not_submitted">
+<td><b>C8</b></td>
+<td>Real-World Project Execution（真实项目落地）</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C9" data-st="not_submitted">
+<td><b>C9</b></td>
+<td>Self-Initiated Project（自驱项目）</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr><tr data-fam="C10" data-st="checked">
+<td><b>C10</b></td>
+<td>Build Your Own Agent（构建你的长期智能体 / 第二大脑）</td>
+<td><span class="tag t-ok">checked</span></td>
+<td>pending_teacher_review</td>
+<td>2026-11-27 05:10</td>
+<td><a href="https://github.com/askjdghfjkghashjkasd/C10-longterm-agent" target="_blank" style="color:#7fb6ee">askjdghfjkghashjkasd/C10-longterm-agent</a></td>
+</tr><tr data-fam="C10H" data-st="not_submitted">
+<td><b>C10H</b></td>
+<td>安装并驾驭 Hermes Agent</td>
+<td><span class="tag t-mut">未提交</span></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr></tbody></table>
+</div>
+<div class="foot">本文件为离线单文件产物，无外部依赖；数据来自课堂平台导出，不含他人提交。重新生成：<code>node src/cli.mjs data/challenges.json data/submissions.json output/</code></div>
+</div>
+<script>
+(function(){
+  var tb=document.getElementById('tb'),q=document.getElementById('q'),fam=document.getElementById('fam'),st=document.getElementById('st'),cnt=document.getElementById('cnt');
+  var trs=[].slice.call(tb.tBodies[0].rows);
+  function apply(){
+    var kw=q.value.trim().toLowerCase(),f=fam.value,s=st.value,n=0;
+    trs.forEach(function(tr){
+      var ok=(!kw||tr.cells[1].textContent.toLowerCase().indexOf(kw)>-1)&&(!f||tr.dataset.fam===f)&&(!s||tr.dataset.st===s);
+      tr.style.display=ok?'':'none'; if(ok)n++;
+    });
+    cnt.textContent='显示 '+n+' / '+trs.length;
+  }
+  [q,fam,st].forEach(function(el){el.addEventListener('input',apply)});
+  var dir={};
+  [].slice.call(tb.tHead.rows[0].cells).forEach(function(th){
+    th.addEventListener('click',function(){
+      var k=+th.dataset.k;dir[k]=!dir[k];
+      trs.sort(function(a,b){var x=a.cells[k].textContent.trim(),y=b.cells[k].textContent.trim();return (x>y?1:x<y?-1:0)*(dir[k]?1:-1)});
+      trs.forEach(function(tr){tb.tBodies[0].appendChild(tr)});
+    });
+  });
+  apply();
+})();
+</script>
+</body></html>

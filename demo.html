@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>demo · 从两条原始 JSON 到一张可解释的仪表盘</title>
+<style>
+:root{--bg:#0f1420;--p:#171e2c;--p2:#1e2738;--l:#2a3548;--t:#e8edf6;--d:#93a1b8;--a:#4da3ff;--ok:#3fbf8f;--w:#f0b23c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:19px;margin:0 0 4px}.sub{color:var(--d);font-size:12.5px}
+.bar{display:flex;gap:8px;align-items:center;margin:16px 0}
+button{background:var(--a);color:#06101d;border:0;border-radius:8px;padding:7px 14px;font-weight:600;font-size:12.5px;cursor:pointer}
+button.ghost{background:var(--p2);color:var(--t);border:1px solid var(--l)}
+.stage{display:grid;grid-template-columns:250px 1fr;gap:14px}
+@media(max-width:800px){.stage{grid-template-columns:1fr}}
+.steps{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:10px}
+.step{padding:9px 11px;border-radius:8px;font-size:12.6px;color:var(--d);cursor:pointer;transition:.15s}
+.step:hover{background:var(--p2)}
+.step.on{background:#1d2c44;color:#fff;box-shadow:inset 2px 0 0 var(--a)}
+.step i{font-style:normal;color:var(--a);margin-right:6px}
+.panel{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:16px 18px;min-height:330px}
+.panel h3{margin:0 0 10px;font-size:13.5px;color:#cfe0f5}
+pre{background:#0b111c;border:1px solid var(--l);border-radius:8px;padding:11px 12px;overflow:auto;font-size:12px;line-height:1.5;margin:6px 0;color:#a9c7ec}
+.k{color:#f0b23c}.s{color:#8fd3a8}
+table{width:100%;border-collapse:collapse;font-size:12.3px}th,td{padding:7px 9px;border-bottom:1px solid var(--l);text-align:left}
+th{color:var(--d);font-size:11.6px}
+.tag{padding:1px 7px;border-radius:20px;font-size:11px;border:1px solid #2e6f57;color:var(--ok)}
+.tag.m{border-color:var(--l);color:var(--d)}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.kbox{background:var(--p2);border:1px solid var(--l);border-radius:10px;padding:10px 14px;min-width:110px}
+.kbox b{display:block;font-size:20px}.kbox span{color:var(--d);font-size:11.5px}
+.ins{border-left:3px solid var(--w);padding:8px 11px;background:#1a2130;border-radius:0 8px 8px 0;font-size:12.4px}
+.note{color:var(--d);font-size:12px;margin-top:8px}
+.prog{height:3px;background:var(--p2);border-radius:3px;overflow:hidden;flex:1;max-width:220px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#4da3ff,#8f6bff);width:0;transition:width .4s}
+code{background:#101725;padding:1px 5px;border-radius:5px;color:#a9c7ec;font-size:11.8px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>demo：从两条原始 JSON 到一张可解释的仪表盘</h1>
+<div class="sub">这是 C6A 的自播放演示（离线、无依赖）。真实产物见 <code>仪表盘.html</code>，数据见 <code>数据/</code>。</div>
+<div class="bar"><button id="play">▶ 自动播放</button><button class="ghost" id="prev">上一步</button><button class="ghost" id="next">下一步</button><div class="prog"><i id="pg"></i></div><span class="sub" id="idx">1 / 5</span></div>
+<div class="stage">
+  <div class="steps" id="steps"></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="note">演示用的样本在每个步骤内联，不走网络；换成 <code>src/cli.mjs</code> 即可对任意平台导出数据复跑整套逻辑。</div>
+</div>
+<script>
+const CH=[{challenge_id:"ch-c1",title:"C1 课程资料获取与翻译",deadline:"2026-12-31T23:59"},{challenge_id:"ch-c2",title:"C2 术语表与知识卡",deadline:"2026-12-31T23:59"},{challenge_id:"ch-c4c",title:"C4C 文档一致性审计器",deadline:"2026-12-31T23:59"},{challenge_id:"ch-c6a",title:"C6A 提交数据仪表盘",deadline:"2026-12-31T23:59"}];
+const SB=[{submission_id:"sub-1",challenge_id:"ch-c1",status:"checked",task_state:"pending_teacher_review",submitted_at:"2026-09-29T07:06:02Z",github_repo_url:"https://github.com/u/c1"},{submission_id:"sub-2",challenge_id:"ch-c4c",status:"checked",task_state:"pending_teacher_review",submitted_at:"2026-11-27T04:54:02Z",github_repo_url:"https://github.com/u/doc-audit"},{submission_id:"sub-3",challenge_id:"ch-c2",status:"checked",task_state:"pending_teacher_review",submitted_at:"2026-11-27T05:01:07Z",github_repo_url:"https://github.com/u/c2"}];
+const FAM=t=>/^([A-Z]\\d+[A-Z]?)/.exec(t.trim())?.[1]||"other";
+
+const steps=[
+ {t:"① 原始数据：挑战清单",h:()=>`<h3>输入 A：平台返回的挑战清单（分母）</h3><pre>${JSON.stringify(CH.slice(0,2),null,1).replace(/"([^"]+)":/g,'<span class="k">"$1"</span>:').replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')}
+… 共 ${CH.length} 条（真实运行 20 条，已剔除测试挑战）</pre><p class="note">口径关键点：分母是“当前在架挑战”，不是“我做过什么”。</p>`},
+ {t:"② 原始数据：我的提交",h:()=>`<h3>输入 B：我的提交记录（分子）</h3><pre>${JSON.stringify(SB.slice(0,2),null,1).replace(/"([^"]+)":/g,'<span class="k">"$1"</span>:').replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')}
+… 共 ${SB.length} 条</pre><p class="note">口径关键点：按 <code>challenge_id</code> 去重，否则重交会把覆盖率算虚高。</p>`},
+ {t:"③ join 成宽表",h:()=>{
+   const rows=CH.map(c=>{const s=SB.find(x=>x.challenge_id===c.challenge_id);return{c,s}});
+   return `<h3>两步 join：挑战 ⟕ 提交</h3><table><tr><th>族</th><th>挑战</th><th>提交</th><th>仓库</th></tr>${rows.map(({c,s})=>`<tr><td>${FAM(c.title)}</td><td>${c.title.replace(/^[A-Z]\\d+[A-Z]?\\s*/,"")}</td><td>${s?'<span class="tag">checked</span>':'<span class="tag m">未提交</span>'}</td><td>${s?(s.github_repo_url||"").replace("https://github.com/",""):"—"}</td></tr>`).join("")}</table><p class="note">未提交不是空值，而是一个明确状态 <code>not_submitted</code>——这样“缺口”才能被统计和排序。</p>`}},
+ {t:"④ 交互筛选",h:()=>`<h3>同一份数据，按不同问题切</h3>
+   <div class="kpi"><div class="kbox"><b>${Math.round(SB.length/CH.length*100)}%</b><span>样本覆盖率</span></div><div class="kbox"><b>${CH.length-SB.length}</b><span>未提交</span></div><div class="kbox"><b>${SB.filter(s=>s.task_state==="pending_teacher_review").length}</b><span>待终审</span></div></div>
+   <p class="note">真实仪表盘里这三个数支持点击筛表：状态下拉 + 挑战族下拉 + 关键词搜索，纯前端 JS，无刷新、无请求。</p>
+   <pre>点「状态=not_submitted」→ 只剩缺口清单
+点「族=C6」→ 立即看出这一族是否整体为 0</pre>
+   <p class="note">设计取舍：不做钻取到单条提交详情，因为原始记录里没有评分数据，钻取只能是空壳。</p>`},
+ {t:"⑤ 生成洞察",h:()=>`<h3>每条洞察都必须带证据与动作</h3>
+   <div class="ins"><b>全部提交都停在「待教师终审」</b><br><span class="sub">证据：${SB.length}/${SB.length} 条 task_state=pending_teacher_review，已评分 0 条 → 瓶颈在评审侧，继续提交不会提高已评分数</span></div>
+   <div class="ins" style="border-color:#ff6b6b;margin-top:8px"><b>某个挑战族零覆盖</b><br><span class="sub">证据：族内 1 项、已交 0 项 → 拆成“能独立做”和“必须协作”两类分别排期</span></div>
+   <p class="note">规则生成而非模型自由发挥：同样的输入永远给出同样的洞察，评审可复核。</p>`}
+];
+
+let i=0,timer=null;
+const stepsEl=document.getElementById('steps'),panel=document.getElementById('panel'),pg=document.getElementById('pg'),idxEl=document.getElementById('idx');
+stepsEl.innerHTML=steps.map((s,k)=>`<div class="step" data-i="${k}"><i>${k+1}</i>${s.t.replace(/^[①②③④⑤]\s*/,"")}</div>`).join("");
+function show(k){
+  i=Math.max(0,Math.min(steps.length-1,k));
+  panel.innerHTML=steps[i].h();
+  [...stepsEl.children].forEach((el,n)=>el.classList.toggle('on',n===i));
+  pg.style.width=((i+1)/steps.length*100)+'%';
+  idxEl.textContent=(i+1)+' / '+steps.length;
+}
+stepsEl.onclick=e=>{const d=e.target.closest('.step');if(d){stop();show(+d.dataset.i)}};
+document.getElementById('next').onclick=()=>{stop();show(i+1)};
+document.getElementById('prev').onclick=()=>{stop();show(i-1)};
+const btn=document.getElementById('play');
+function stop(){clearInterval(timer);timer=null;btn.textContent='▶ 自动播放'}
+btn.onclick=()=>{if(timer){stop();return}btn.textContent='⏸ 暂停';timer=setInterval(()=>{if(i>=steps.length-1){stop();return}show(i+1)},2600)};
+show(0);
+</script>
+</body></html>

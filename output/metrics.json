@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "title": "C6A 提交数据仪表盘",
+    "subtitle": "把课程平台的挑战清单与我的提交记录 join 成一张可解释的交付看板：覆盖率、状态分布、挑战族缺口与评审瓶颈。",
+    "source": "课程平台 list-challenges + list-my-submissions",
+    "generatedAt": "2026-12-02 12:17:48",
+    "scope": "当前在架挑战，剔除测试挑战"
+  },
+  "metrics": {
+    "generatedFor": {
+      "challengeCount": 20,
+      "submissionCount": 9
+    },
+    "kpi": {
+      "totalChallenges": 20,
+      "submitted": 9,
+      "missing": 11,
+      "coverage": 45,
+      "pendingTeacherReview": 9,
+      "graded": 0,
+      "activeDays": 2,
+      "repoReuse": 0
+    },
+    "statusCount": {
+      "checked": 9
+    },
+    "taskStateCount": {
+      "pending_teacher_review": 9
+    },
+    "timeline": [
+      {
+        "month": "2026-09",
+        "count": 4
+      },
+      {
+        "month": "2026-11",
+        "count": 5
+      }
+    ],
+    "families": [
+      {
+        "family": "C1",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C10",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C10H",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C2",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C2A",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C2G",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C3",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C3C",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C4",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C4A",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C4B",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C4C",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C4D",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C5",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C5A",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C6",
+        "total": 1,
+        "submitted": 1,
+        "coverage": 100
+      },
+      {
+        "family": "C6A",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C7",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C8",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      },
+      {
+        "family": "C9",
+        "total": 1,
+        "submitted": 0,
+        "coverage": 0
+      }
+    ],
+    "missingList": [
+      {
+        "challengeId": "ch-20260717031359-b8wyg0",
+        "title": "C2G 参数高尔夫 —— 极限约束下的语言模型训练",
+        "family": "C2G",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031407-ez6fae",
+        "title": "C3 群内高质量参与",
+        "family": "C3",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031415-0vi5d1",
+        "title": "C3C 双人协作与技能迁移",
+        "family": "C3C",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031440-bp05rs",
+        "title": "C4B 公众号文章生成技能",
+        "family": "C4B",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031455-uzqs9k",
+        "title": "C4D 本地大模型 Agent 技能",
+        "family": "C4D",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031511-x5c6t1",
+        "title": "C5A GitHub 入门与仓库理解",
+        "family": "C5A",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031528-w43gy7",
+        "title": "C6A 提交数据仪表盘",
+        "family": "C6A",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031536-sfz852",
+        "title": "C7 内容传播",
+        "family": "C7",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031544-7vw0rn",
+        "title": "C8 Real-World Project Execution（真实项目落地）",
+        "family": "C8",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031553-t2892g",
+        "title": "C9 Self-Initiated Project（自驱项目）",
+        "family": "C9",
+        "deadline": "2026-12-31T23:59"
+      },
+      {
+        "challengeId": "ch-20260717031609-rnur5a",
+        "title": "C10H 安装并驾驭 Hermes Agent",
+        "family": "C10H",
+        "deadline": "2026-12-31T23:59"
+      }
+    ],
+    "orphanCount": 0,
+    "dateRange": {
+      "first": "2026-09-29T05:25:46.564Z",
+      "last": "2026-11-27T05:10:14.441Z"
+    }
+  },
+  "insights": [
+    {
+      "severity": "risk",
+      "title": "挑战覆盖 45%（9/20）",
+      "evidence": "未提交 11 项：C2G、C3、C3C、C4B、C4D、C5A 等",
+      "action": "先补 deadline 最近且可独立完成的族，再处理依赖他人/平台协作的族。"
+    },
+    {
+      "severity": "risk",
+      "title": "有 11 个挑战族零覆盖",
+      "evidence": "C10H（1 项）、C2G（1 项）、C3（1 项）、C3C（1 项）、C4B（1 项）、C4D（1 项）、C5A（1 项）、C6A（1 项）、C7（1 项）、C8（1 项）、C9（1 项）",
+      "action": "把这些族拆成“能独立做”和“必须协作/必须真机环境”两类，前者排进当天队列。"
+    },
+    {
+      "severity": "warn",
+      "title": "全部提交都停在「待教师终审」",
+      "evidence": "9/9 条提交 task_state=pending_teacher_review，已评分 0 条",
+      "action": "瓶颈在评审侧而非提交侧；继续提交不会增加已评分数量，需评估是否需要催审或按 rubric 自评先行。"
+    },
+    {
+      "severity": "warn",
+      "title": "提交高度集中在少数月份，呈“冲刺式批量交付”",
+      "evidence": "2026-09: 4 条；2026-11: 5 条，活跃提交日仅 2 天",
+      "action": "批量化提高吞吐但压低单件打磨时间；对扣分维度（AI 使用质量、复盘深度）应单独复核而非抽样。"
+    },
+    {
+      "severity": "info",
+      "title": "口径声明",
+      "evidence": "分母=当前在架挑战 20 项（已剔除测试挑战 T0）；分子=我的提交记录去重后 9 项；数据源=平台 list-challenges + list-my-submissions，导出时间 2026-12-02",
+      "action": "不含他人提交：本仪表盘展示的是“我的提交看板”，接口层已抽象为任意 submissions.json，换数据源即可用于班级维度。"
+    }
+  ]
+}

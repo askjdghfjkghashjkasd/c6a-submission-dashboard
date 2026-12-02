@@ -1,0 +1,83 @@
+[
+  {
+    "submission_id": "sub-20261127045402-4b176d2e",
+    "challenge_id": "ch-20260717031447-k82c4m",
+    "project_title": "C4C 作业自动求解与排版 - 确定性求解器",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/C4C-homework-solver",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-11-27T04:54:02.352Z"
+  },
+  {
+    "submission_id": "sub-20260929070602-1ce54f4a",
+    "challenge_id": "ch-20260717031343-8ot0ji",
+    "project_title": "C2 AI for Math 论文：AI4Math 可靠性框架",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/C2-AI-for-Math",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-09-29T07:06:02.833Z"
+  },
+  {
+    "submission_id": "sub-20260929121752-fdc85bc8",
+    "challenge_id": "ch-20260717031424-4cdgor",
+    "project_title": "C4 技能分享与传播 · 文档一致性审计技能（doc-consistency-auditor）",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/C4-doc-consistency-auditor",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-09-29T12:17:52.424Z"
+  },
+  {
+    "submission_id": "sub-20261127045952-4292f79e",
+    "challenge_id": "ch-20260717031519-qqqx60",
+    "project_title": "C6 Web Application · MoodLens AI 情绪日记",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/C6-ai-mood-journal",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-11-27T04:59:52.240Z"
+  },
+  {
+    "submission_id": "sub-20261127051014-f88c1271",
+    "challenge_id": "ch-20260717031601-4cwlrx",
+    "project_title": "C10 Build Your Own Agent - 长期智能体与 KSTAR 记忆",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/C10-longterm-agent",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-11-27T05:10:14.441Z"
+  },
+  {
+    "submission_id": "sub-20260929052546-492abb87",
+    "challenge_id": "ch-20260717031336-pxzwy0",
+    "project_title": "C1 课程资料获取与翻译 · Vibe Coding 中文资料包",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/vibe-coding-course-zh",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-09-29T05:25:46.564Z"
+  },
+  {
+    "submission_id": "sub-20260929133854-6b93275c",
+    "challenge_id": "ch-20260717031503-ihozqu",
+    "project_title": "C5 GitHub Repository · doc-consistency-auditor 文档一致性审计器",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/doc-consistency-auditor",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-09-29T13:38:54.890Z"
+  },
+  {
+    "submission_id": "sub-20261127050107-cb9eb889",
+    "challenge_id": "ch-20260717031432-5jvqje",
+    "project_title": "C4A 技能评测器 - 确定性 rubric 评分器",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/C4A-skill-evaluator",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-11-27T05:01:07.825Z"
+  },
+  {
+    "submission_id": "sub-20261127050324-d42d59c9",
+    "challenge_id": "ch-20260717031352-tlg70p",
+    "project_title": "C9 衡量 AGI 的认知能力 - ABI 可复现五维基准",
+    "github_repo_url": "https://github.com/askjdghfjkghashjkasd/C2A-ABI-Benchmark",
+    "status": "checked",
+    "task_state": "pending_teacher_review",
+    "submitted_at": "2026-11-27T05:03:24.558Z"
+  }
+]
